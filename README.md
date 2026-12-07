@@ -6,11 +6,11 @@
 
 - **项目导航首页**：https://swreboot.github.io/
 - **#01 重启 · 每日三件事**：https://swreboot.github.io/target/
-- **#02 隐链 · QMask**：https://swreboot.github.io/qmask/
+- **#02 隐链 · Envel**：https://swreboot.github.io/envel/
 
 ## 项目列表
 
 | 编号 | 项目名称 | 简介 | 访问地址 |
 | --- | --- | --- | --- |
 | 01 | **重启 · 每日三件事** | 每天只记三件事（计划做什么 / 实际完成什么 / 哪里卡住了）。零服务器免登录，支持公开广场与 NIP-44 端到端加密私密保存，基于 Nostr 多节点同步与本地持久化。 | [立即使用](https://swreboot.github.io/target/) |
-| 02 | **隐链 · QMask** | 将不适合直接分享的链接通过 AES-256-GCM 纯前端加密转换为安全中转隐链，彻底隐藏原域名，支持分享码确认跳转、有效期设置、微信分享文案与二维码生成。 | [立即使用](https://swreboot.github.io/qmask/) |
+| 02 | **隐链 · Envel** | 将不适合直接分享的链接通过 AES-256-GCM 纯前端加密转换为安全中转隐链，彻底隐藏原域名，支持分享码确认跳转、有效期设置、微信分享文案与二维码生成。 | [立即使用](https://swreboot.github.io/envel/) |
