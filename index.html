@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF8F5" />
+    <title>SW Reboot · 重启人生计划</title>
+    <meta name="description" content="重启人生的小目标与独立工具集合" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23C2410C'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23FAF8F5' font-family='serif' font-weight='700'>重</text></svg>"
+    />
+    <style>
+      :root {
+        --bg: #FAF8F5;
+        --card: #FFFFFF;
+        --ink: #1C1917;
+        --muted: #78716C;
+        --accent: #C2410C;
+        --border: #E7E5E4;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg);
+        background-image: radial-gradient(rgba(120, 113, 108, 0.06) 1px, transparent 0);
+        background-size: 24px 24px;
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 64px 20px 40px;
+      }
+      main {
+        width: 100%;
+        max-width: 640px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        background: #FFF7ED;
+        border: 1px solid #FED7AA;
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      h1 {
+        font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+        font-size: 32px;
+        margin: 16px 0 8px;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0 0 36px;
+      }
+      .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 22px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
+        transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      }
+      .card:hover {
+        border-color: #EA580C;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(194, 65, 12, 0.08);
+      }
+      .card-left {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .num {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #FAF8F5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      .card-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 4px;
+      }
+      .card-desc {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .arrow {
+        color: var(--accent);
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .placeholder {
+        padding: 18px 22px;
+        border: 1px dashed #D6D3D1;
+        border-radius: 18px;
+        color: #A8A29E;
+        font-size: 13px;
+        text-align: center;
+      }
+      footer {
+        margin-top: auto;
+        padding-top: 48px;
+        font-size: 12px;
+        color: #A8A29E;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">SW REBOOT</span>
+      <h1>重启人生计划</h1>
+      <p class="subtitle">用一个个具体而微小的小工具，记录行动、看见卡点、持续推进。</p>
+
+      <div class="grid">
+        <a class="card" href="./target/">
+          <div class="card-left">
+            <div class="num">01</div>
+            <div>
+              <div class="card-title">重启 · 每日三件事</div>
+              <p class="card-desc">每天只记三件事：计划做什么、实际完成什么、哪里卡住了。去中心化云端永久保存，支持公开或端到端加密私密。</p>
+            </div>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <div class="placeholder">更多重启小目标，持续构建中…</div>
+      </div>
+    </main>
+    <footer>swreboot.github.io</footer>
+  </body>
+</html>
