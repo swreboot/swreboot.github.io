@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#FAF8F5" />
     <title>SW Reboot · 重启人生计划</title>
     <meta name="description" content="重启人生的小目标与独立工具集合" />
@@ -20,22 +20,34 @@
         --border: #E7E5E4;
       }
       * { box-sizing: border-box; }
+      html {
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+        overflow-x: hidden;
+      }
       body {
         margin: 0;
-        min-height: 100vh;
+        min-height: 100dvh;
         background-color: var(--bg);
         background-image: radial-gradient(rgba(120, 113, 108, 0.06) 1px, transparent 0);
         background-size: 24px 24px;
         color: var(--ink);
-        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Hiragino Sans", "Yu Gothic", "Apple SD Gothic Neo", "Malgun Gothic", "Microsoft YaHei", sans-serif;
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 64px 20px 40px;
+        padding: calc(40px + env(safe-area-inset-top, 0px)) 20px calc(36px + env(safe-area-inset-bottom, 0px));
+        overscroll-behavior-y: none;
       }
       main {
         width: 100%;
         max-width: 640px;
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
       }
       .badge {
         display: inline-flex;
@@ -46,20 +58,143 @@
         color: var(--accent);
         background: #FFF7ED;
         border: 1px solid #FED7AA;
-        padding: 4px 12px;
+        padding: 5px 12px;
         border-radius: 999px;
       }
+      .lang-wrap {
+        position: relative;
+      }
+      .lang-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: #57534E;
+        font-size: 12px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      }
+      .lang-btn:hover {
+        border-color: rgba(194, 65, 12, 0.5);
+        color: var(--accent);
+      }
+      .lang-btn:active {
+        transform: scale(0.96);
+      }
+      .lang-btn svg {
+        width: 14px;
+        height: 14px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .lang-menu {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        width: 168px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(28, 25, 23, 0.12);
+        padding: 6px 0;
+        z-index: 40;
+      }
+      .lang-menu.open {
+        display: block;
+      }
+      .lang-opt {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 14px;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: 13px;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+      }
+      .lang-opt:hover {
+        background: var(--bg);
+      }
+      .lang-opt.active {
+        background: #FFF7ED;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .lang-opt .check {
+        display: none;
+        font-size: 13px;
+        color: var(--accent);
+      }
+      .lang-opt.active .check {
+        display: inline;
+      }
+      .lang-backdrop {
+        display: none;
+      }
+      @media (max-width: 639px) {
+        .lang-backdrop.open {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(28, 25, 23, 0.45);
+          backdrop-filter: blur(2px);
+          z-index: 39;
+        }
+        .lang-menu.open {
+          position: fixed;
+          left: 0;
+          right: 0;
+          top: auto;
+          bottom: 0;
+          width: 100%;
+          border-radius: 24px 24px 0 0;
+          border-bottom: 0;
+          padding: 14px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+          background: var(--bg);
+          z-index: 40;
+        }
+        .lang-menu .lang-opt {
+          min-height: 48px;
+          padding: 12px 16px;
+          border-radius: 14px;
+          margin-bottom: 6px;
+          background: var(--card);
+          border: 1px solid var(--border);
+          font-size: 14px;
+        }
+        .lang-menu .lang-opt:last-child {
+          margin-bottom: 0;
+        }
+        .lang-menu .lang-opt.active {
+          background: #FFF7ED;
+          border-color: #FED7AA;
+        }
+      }
       h1 {
-        font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+        font-family: "Songti SC", "Noto Serif SC", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif KR", Georgia, serif;
         font-size: 32px;
-        margin: 16px 0 8px;
+        margin: 18px 0 8px;
         letter-spacing: -0.02em;
       }
       .subtitle {
         color: var(--muted);
         font-size: 15px;
         line-height: 1.6;
-        margin: 0 0 36px;
+        margin: 0 0 32px;
       }
       .grid {
         display: flex;
@@ -138,17 +273,41 @@
   </head>
   <body>
     <main>
-      <span class="badge">SW REBOOT</span>
-      <h1>重启人生计划</h1>
-      <p class="subtitle">用一个个具体而微小的小工具，记录行动、看见卡点、持续推进。</p>
+      <div class="top-bar">
+        <span class="badge">SW REBOOT</span>
+        <div class="lang-wrap" id="langWrap">
+          <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 8 6 6" />
+              <path d="m4 14 6-6 2-3" />
+              <path d="M2 5h12" />
+              <path d="M7 2h1" />
+              <path d="m22 22-5-10-5 10" />
+              <path d="M14 18h6" />
+            </svg>
+            <span id="langBtnLabel">简中</span>
+          </button>
+          <div class="lang-backdrop" id="langBackdrop"></div>
+          <div class="lang-menu" id="langMenu" role="listbox">
+            <button type="button" class="lang-opt" data-lang="zh-CN" role="option"><span>简体中文</span><span class="check">✓</span></button>
+            <button type="button" class="lang-opt" data-lang="zh-TW" role="option"><span>繁體中文</span><span class="check">✓</span></button>
+            <button type="button" class="lang-opt" data-lang="en" role="option"><span>English</span><span class="check">✓</span></button>
+            <button type="button" class="lang-opt" data-lang="ja" role="option"><span>日本語</span><span class="check">✓</span></button>
+            <button type="button" class="lang-opt" data-lang="ko" role="option"><span>한국어</span><span class="check">✓</span></button>
+          </div>
+        </div>
+      </div>
+
+      <h1 data-i18n="heading">重启人生计划</h1>
+      <p class="subtitle" data-i18n="subtitle">用一个个具体而微小的小工具，记录行动、看见卡点、持续推进。</p>
 
       <div class="grid">
         <a class="card" href="./target/">
           <div class="card-left">
             <div class="num">01</div>
             <div>
-              <div class="card-title">重启 · 每日三件事</div>
-              <p class="card-desc">每天只记三件事：计划做什么、实际完成什么、哪里卡住了。去中心化云端永久保存，支持公开或端到端加密私密，支持简/繁/英/日/韩多语言。</p>
+              <div class="card-title" data-i18n="t1Title">重启 · 每日三件事</div>
+              <p class="card-desc" data-i18n="t1Desc">每天只记三件事：计划做什么、实际完成什么、哪里卡住了。去中心化云端永久保存，支持公开或端到端加密私密。</p>
             </div>
           </div>
           <span class="arrow">→</span>
@@ -158,8 +317,8 @@
           <div class="card-left">
             <div class="num">02</div>
             <div>
-              <div class="card-title">隐链 · Envel</div>
-              <p class="card-desc">将不适合直接发送的链接加密转换为安全中转隐链，隐藏原域名，支持分享码确认跳转与二维码分享，专为微信优化。</p>
+              <div class="card-title" data-i18n="t2Title">隐链 · Envel</div>
+              <p class="card-desc" data-i18n="t2Desc">将不适合直接发送的链接加密转换为安全中转隐链，隐藏原域名，支持分享码确认跳转与二维码分享，专为微信优化。</p>
             </div>
           </div>
           <span class="arrow">→</span>
@@ -169,16 +328,192 @@
           <div class="card-left">
             <div class="num">03</div>
             <div>
-              <div class="card-title">Scoop · 净影</div>
-              <p class="card-desc">粘贴 X（Twitter）或抖音视频链接及分享口令，自动解析无水印原画质视频并支持一键下载保存。</p>
+              <div class="card-title" data-i18n="t3Title">Scoop · 净影</div>
+              <p class="card-desc" data-i18n="t3Desc">粘贴 X（Twitter）或抖音视频链接及分享口令，自动解析无水印原画质视频并支持一键下载保存。</p>
             </div>
           </div>
           <span class="arrow">→</span>
         </a>
 
-        <div class="placeholder">更多重启小目标，持续构建中…</div>
+        <div class="placeholder" data-i18n="placeholder">更多重启小目标，持续构建中…</div>
       </div>
     </main>
     <footer>swreboot.github.io</footer>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = 'swreboot_locale_v1';
+        var LEGACY_KEY = 'reboot_target_locale_v1';
+        var SHORT = {
+          'zh-CN': '简中',
+          'zh-TW': '繁中',
+          en: 'EN',
+          ja: '日本語',
+          ko: '한국어'
+        };
+        var DICT = {
+          'zh-CN': {
+            title: 'SW Reboot · 重启人生计划',
+            desc: '重启人生的小目标与独立工具集合',
+            heading: '重启人生计划',
+            subtitle: '用一个个具体而微小的小工具，记录行动、看见卡点、持续推进。',
+            t1Title: '重启 · 每日三件事',
+            t1Desc: '每天只记三件事：计划做什么、实际完成什么、哪里卡住了。去中心化云端永久保存，支持公开或端到端加密私密。',
+            t2Title: '隐链 · Envel',
+            t2Desc: '将不适合直接发送的链接加密转换为安全中转隐链，隐藏原域名，支持分享码确认跳转与二维码分享，专为微信优化。',
+            t3Title: 'Scoop · 净影',
+            t3Desc: '粘贴 X（Twitter）或抖音视频链接及分享口令，自动解析无水印原画质视频并支持一键下载保存。',
+            placeholder: '更多重启小目标，持续构建中…'
+          },
+          'zh-TW': {
+            title: 'SW Reboot · 重啟人生計畫',
+            desc: '重啟人生的小目標與獨立工具集合',
+            heading: '重啟人生計畫',
+            subtitle: '用一個個具體而微小的小工具，記錄行動、看見卡點、持續推進。',
+            t1Title: '重啟 · 每日三件事',
+            t1Desc: '每天只記三件事：計畫做什麼、實際完成什麼、哪裡卡住了。去中心化雲端永久保存，支援公開或端對端加密私密。',
+            t2Title: '隱鏈 · Envel',
+            t2Desc: '將不適合直接傳送的連結加密轉換為安全中轉隱鏈，隱藏原網域，支援分享碼確認跳轉與二維碼分享。',
+            t3Title: 'Scoop · 淨影',
+            t3Desc: '貼上 X（Twitter）或抖音影片連結及分享口令，自動解析無浮水印原畫質影片並支援一鍵下載保存。',
+            placeholder: '更多重啟小目標，持續建構中…'
+          },
+          en: {
+            title: 'SW Reboot · Life Reboot Toolkit',
+            desc: 'Small, focused, serverless web tools for daily action and utility.',
+            heading: 'Life Reboot Toolkit',
+            subtitle: 'Small, focused, zero-server web tools to track actions, spot blockers, and keep moving forward.',
+            t1Title: 'Reboot · Three Things Daily',
+            t1Desc: 'Log three things every day: planned, completed, and stuck. Decentralized cloud sync with public or NIP-44 E2E-encrypted private notes.',
+            t2Title: 'Envel · Secure Link Relay',
+            t2Desc: 'Encrypt URLs with AES-256-GCM to hide original domains, with optional passcode confirmation and QR sharing.',
+            t3Title: 'Scoop · Clean Video Downloader',
+            t3Desc: 'Paste X (Twitter) or Douyin video links and share text to extract watermark-free original quality streams in one click.',
+            placeholder: 'More small tools in progress…'
+          },
+          ja: {
+            title: 'SW Reboot · リブート計画ツール集',
+            desc: '行動を記録し前進するための小さなサーバーレスツール集',
+            heading: 'リブート計画ツール集',
+            subtitle: '具体的で小さなツールで、行動を記録し、詰まりに気づき、前に進み続ける。',
+            t1Title: 'リブート · 毎日の3つのこと',
+            t1Desc: '毎日3つだけ記録（やること・できたこと・詰まったこと）。分散クラウド同期・公開とE2E暗号化非公開に対応。',
+            t2Title: '隠鏈 · Envel',
+            t2Desc: 'URLをAES-256-GCMで暗号化して元ドメインを隠蔽。共有コード確認とQRコード共有に対応。',
+            t3Title: 'Scoop · 浄影',
+            t3Desc: 'X（Twitter）やDouyinの動画URL・共有文を貼り付けて、透かしなし原画質動画をワンタップ保存。',
+            placeholder: 'さらなる小さなツールを継続開発中…'
+          },
+          ko: {
+            title: 'SW Reboot · 인생 리부트 도구 모음',
+            desc: '행동을 기록하고 꾸준히 나아가기 위한 무서버 독립 웹 도구 모음',
+            heading: '인생 리부트 도구 모음',
+            subtitle: '구체적이고 작은 도구들로 행동을 기록하고, 막힌 지점을 발견하며, 꾸준히 나아갑니다.',
+            t1Title: '리부트 · 매일 세 가지',
+            t1Desc: '매일 세 가지만 기록하세요(할 일 / 완료한 일 / 막힌 지점). 탈중앙화 클라우드 영구 동기화 및 종단간 암호화 지원.',
+            t2Title: '은련 · Envel',
+            t2Desc: 'AES-256-GCM 암호화로 원본 도메인을 숨긴 안전 중계 링크를 생성하고 공유 코드 확인 및 QR 공유를 지원합니다.',
+            t3Title: 'Scoop · 정영',
+            t3Desc: 'X(Twitter) 또는 도우인 영상 링크와 공유 문구를 붙여넣어 워터마크 없는 원본 화질 영상을 원클릭 저장합니다.',
+            placeholder: '더 많은 작은 도구들을 계속 만들고 있습니다…'
+          }
+        };
+
+        function normalize(raw) {
+          if (!raw) return null;
+          var s = String(raw).trim().toLowerCase().replace('_', '-');
+          if (!s) return null;
+          if (s === 'zh-tw' || s === 'zh-hk' || s === 'zh-mo' || s.indexOf('zh-hant') === 0) return 'zh-TW';
+          if (s === 'zh' || s.indexOf('zh-') === 0) return 'zh-CN';
+          if (s === 'en' || s.indexOf('en-') === 0) return 'en';
+          if (s === 'ja' || s.indexOf('ja-') === 0) return 'ja';
+          if (s === 'ko' || s.indexOf('ko-') === 0) return 'ko';
+          return null;
+        }
+
+        function detect() {
+          try {
+            var p = normalize(new URLSearchParams(window.location.search).get('lang'));
+            if (p) return p;
+          } catch (e) {}
+          try {
+            var saved = normalize(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY));
+            if (saved) return saved;
+          } catch (e) {}
+          try {
+            var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+            for (var i = 0; i < langs.length; i++) {
+              var m = normalize(langs[i]);
+              if (m) return m;
+            }
+          } catch (e) {}
+          return 'zh-CN';
+        }
+
+        var btn = document.getElementById('langBtn');
+        var btnLabel = document.getElementById('langBtnLabel');
+        var menu = document.getElementById('langMenu');
+        var backdrop = document.getElementById('langBackdrop');
+        var wrap = document.getElementById('langWrap');
+        var opts = menu.querySelectorAll('.lang-opt');
+
+        function setOpen(open) {
+          menu.classList.toggle('open', open);
+          backdrop.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        function applyLocale(code, persist) {
+          var t = DICT[code] || DICT['zh-CN'];
+          document.documentElement.lang = code;
+          document.title = t.title;
+          var meta = document.querySelector('meta[name="description"]');
+          if (meta) meta.setAttribute('content', t.desc);
+          btnLabel.textContent = SHORT[code] || '简中';
+          var nodes = document.querySelectorAll('[data-i18n]');
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute('data-i18n');
+            if (t[key]) nodes[i].textContent = t[key];
+          }
+          for (var j = 0; j < opts.length; j++) {
+            var active = opts[j].getAttribute('data-lang') === code;
+            opts[j].classList.toggle('active', active);
+            opts[j].setAttribute('aria-selected', active ? 'true' : 'false');
+          }
+          if (persist) {
+            try {
+              localStorage.setItem(STORAGE_KEY, code);
+              localStorage.setItem(LEGACY_KEY, code);
+            } catch (e) {}
+            try {
+              var url = new URL(window.location.href);
+              if (url.searchParams.has('lang')) {
+                url.searchParams.set('lang', code);
+                window.history.replaceState(null, '', url.toString());
+              }
+            } catch (e) {}
+          }
+        }
+
+        btn.addEventListener('click', function () {
+          setOpen(!menu.classList.contains('open'));
+        });
+        backdrop.addEventListener('click', function () { setOpen(false); });
+        document.addEventListener('click', function (e) {
+          if (!wrap.contains(e.target)) setOpen(false);
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') setOpen(false);
+        });
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].addEventListener('click', function () {
+            applyLocale(this.getAttribute('data-lang'), true);
+            setOpen(false);
+          });
+        }
+
+        applyLocale(detect(), false);
+      })();
+    </script>
   </body>
 </html>
