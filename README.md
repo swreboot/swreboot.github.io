@@ -5,7 +5,7 @@
 ## 在线访问入口
 
 - **项目导航首页**：https://swreboot.github.io/
-- **#01 Target · 每日三件事**：https://swreboot.github.io/target/
+- **#01 Reboot · 每日三件事**：https://swreboot.github.io/target/
 - **#02 Envel · 隐链**：https://swreboot.github.io/envel/
 - **#03 Scoop · 净影**：https://swreboot.github.io/scoop/
 - **#04 UUID · 密签**：https://swreboot.github.io/uuid/
@@ -14,7 +14,7 @@
 
 | 编号 | 项目名称 | 简介 | 访问地址 |
 | --- | --- | --- | --- |
-| 01 | **Target · 每日三件事** | 每天记录计划、完成与卡点三件事。零服务器免登录，支持去中心化云端同步、公开广场与 NIP-44 端到端加密私密保存，支持简/繁/英/日/韩多语言。 | [立即使用](https://swreboot.github.io/target/) |
+| 01 | **Reboot · 每日三件事** | 重启人生的第一个小目标：每天记录计划、完成与卡点三件事。零服务器免登录，支持去中心化云端同步、公开广场与 NIP-44 端到端加密私密保存，支持简/繁/英/日/韩多语言。 | [立即使用](https://swreboot.github.io/target/) |
 | 02 | **Envel · 隐链** | 纯前端 AES-256-GCM 加密生成安全中转链接并隐藏原域名，支持分享码确认跳转、有效期设置、微信分享文案与二维码生成，支持简/繁/英/日/韩多语言。 | [立即使用](https://swreboot.github.io/envel/) |
 | 03 | **Scoop · 净影** | 粘贴 X（Twitter）或抖音链接与分享口令，自动解析无水印原画质 MP4 视频流并支持在线预览与一键下载，纯前端运行，支持简/繁/英/日/韩多语言。 | [立即使用](https://swreboot.github.io/scoop/) |
 | 04 | **UUID · 密签** | 基于浏览器 Web Crypto CSPRNG 离线生成含大小写、不含连字符（`-`）的高熵安全 UUID，支持 Base62、UUID v4 / v7、批量导出与简/繁/英/日/韩多语言。 | [立即使用](https://swreboot.github.io/uuid/) |
