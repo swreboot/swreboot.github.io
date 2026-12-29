@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#FAF8F5" />
     <title>SW Reboot · 重启人生计划</title>
-    <meta name="description" content="零服务器、开箱即用的轻量个人工具集：每日三件事、隐链、净影、密签。" />
+    <meta name="description" content="零服务器、开箱即用的轻量个人工具集：每日三件事、隐链、净影、密签、燃迹。" />
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23C2410C'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23FAF8F5' font-family='serif' font-weight='700'>重</text></svg>"
@@ -463,6 +463,26 @@
           <span class="arrow" aria-hidden="true">→</span>
         </a>
 
+        <a class="card" href="./pulse/">
+          <div class="card-left">
+            <div class="num">05</div>
+            <div class="card-body">
+              <div class="card-title">
+                <span class="title-en" data-i18n="t5En">Pulse</span>
+                <span class="title-sep" aria-hidden="true">·</span>
+                <span class="title-local" data-i18n="t5Local">燃迹</span>
+              </div>
+              <p class="card-desc" data-i18n="t5Desc">科学减脂与体态目标记录：拍照与口述极速记饮食训练、LBM 体脂趋势、AI 教练与 Nostr 端到端加密同步。</p>
+              <div class="card-tags" data-i18n-tags="t5Tags">
+                <span class="tag">拍照 / 口述记录</span>
+                <span class="tag">BYOK AI 教练</span>
+                <span class="tag">端到端加密</span>
+              </div>
+            </div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
         <div class="placeholder" data-i18n="placeholder">更多轻量小工具，持续构建中…</div>
       </div>
     </main>
@@ -482,7 +502,7 @@
         var DICT = {
           'zh-CN': {
             title: 'SW Reboot · 重启人生计划',
-            desc: '零服务器、开箱即用的轻量个人工具集：每日三件事、隐链、净影、密签。',
+            desc: '零服务器、开箱即用的轻量个人工具集：每日三件事、隐链、净影、密签、燃迹。',
             heading: '重启人生计划',
             subtitle: '零服务器、开箱即用的轻量工具集——从每日行动记录到日常效率小事，化繁为简，持续迭代。',
             t1En: 'Reboot',
@@ -501,11 +521,15 @@
             t4Local: '密签',
             t4Desc: '基于浏览器真随机离线生成大小写无连字符高熵 UUID，支持 Base62、v4 / v7 与批量导出。',
             t4Tags: ['Web Crypto', '大小写无横杠', 'v4 / v7'],
+            t5En: 'Pulse',
+            t5Local: '燃迹',
+            t5Desc: '科学减脂与体态目标记录：拍照与口述极速记饮食训练、LBM 体脂趋势、AI 教练与 Nostr 端到端加密同步。',
+            t5Tags: ['拍照 / 口述记录', 'BYOK AI 教练', '端到端加密'],
             placeholder: '更多轻量小工具，持续构建中…'
           },
           'zh-TW': {
             title: 'SW Reboot · 重啟人生計畫',
-            desc: '零伺服器、開箱即用的輕量個人工具集：每日三件事、隱鏈、淨影、密簽。',
+            desc: '零伺服器、開箱即用的輕量個人工具集：每日三件事、隱鏈、淨影、密簽、燃跡。',
             heading: '重啟人生計畫',
             subtitle: '零伺服器、開箱即用的輕量工具集——從每日行動記錄到日常效率小事，化繁為簡，持續迭代。',
             t1En: 'Reboot',
@@ -524,11 +548,15 @@
             t4Local: '密簽',
             t4Desc: '基於瀏覽器真隨機離線產生大小寫無連字號高熵 UUID，支援 Base62、v4 / v7 與批次匯出。',
             t4Tags: ['Web Crypto', '大小寫無橫線', 'v4 / v7'],
+            t5En: 'Pulse',
+            t5Local: '燃跡',
+            t5Desc: '科學減脂與體態目標記錄：拍照與口述極速記飲食訓練、LBM 體脂趨勢、AI 教練與 Nostr 端對端加密同步。',
+            t5Tags: ['拍照 / 口述記錄', 'BYOK AI 教練', '端對端加密'],
             placeholder: '更多輕量小工具，持續建構中…'
           },
           en: {
             title: 'SW Reboot · Serverless Mini-Tools',
-            desc: 'Focused, zero-server web tools for daily action, private sharing, media saving, and secure IDs.',
+            desc: 'Focused, zero-server web tools for daily action, private sharing, media saving, secure IDs, and fat loss logging.',
             heading: 'SW Reboot Toolkit',
             subtitle: 'Focused, zero-server web tools built to keep daily habits, sharing, and everyday utility fast and effortless.',
             t1En: 'Reboot',
@@ -547,11 +575,15 @@
             t4Local: 'Secure Cipher ID',
             t4Desc: 'Generate high-entropy mixed-case hyphenless UUIDs offline via Web Crypto CSPRNG, with Base62, v4/v7, and batch export.',
             t4Tags: ['Web Crypto', 'Hyphenless', 'v4 / v7'],
+            t5En: 'Pulse',
+            t5Local: 'Physique & Fat Loss Log',
+            t5Desc: 'Evidence-based fat loss & physique tracker with photo/voice logging, LBM body-fat trends, BYOK AI coach, and NIP-44 sync.',
+            t5Tags: ['Photo / Voice Log', 'BYOK AI Coach', 'E2E Encrypted'],
             placeholder: 'More lightweight tools in progress…'
           },
           ja: {
             title: 'SW Reboot · リブート計画ツール集',
-            desc: 'サーバー不要ですぐ使える軽量ツール集：毎日の行動記録、暗号化リンク中継、動画保存、安全なUUID生成。',
+            desc: 'サーバー不要ですぐ使える軽量ツール集：毎日の行動記録、暗号化リンク中継、動画保存、安全なUUID生成、科学的減量ログ。',
             heading: 'リブート計画ツール集',
             subtitle: 'サーバー不要ですぐ使える軽量ツール集——日々の行動記録から日常のちょっとした便利まで、シンプルに磨き続けます。',
             t1En: 'Reboot',
@@ -570,11 +602,15 @@
             t4Local: '密簽',
             t4Desc: 'Web Crypto CSPRNG で大文字・小文字混在＆ハイフンなしの高エントロピー UUID をオフライン生成。',
             t4Tags: ['Web Crypto', 'ハイフンなし', 'v4 / v7'],
+            t5En: 'Pulse',
+            t5Local: '燃跡',
+            t5Desc: '写真・音声入力で食事とトレーニングを素早く記録。LBM 体脂肪推移、BYOK AI コーチ、Nostr E2E 暗号化同期に対応。',
+            t5Tags: ['写真 / 音声記録', 'BYOK AI コーチ', 'E2E 暗号化'],
             placeholder: 'さらに小さなツールを継続開発中…'
           },
           ko: {
             title: 'SW Reboot · 인생 리부트 도구 모음',
-            desc: '서버 없이 바로 쓰는 가벼운 독립 웹 도구 모음: 매일 세 가지, 은련, 정영, 밀전.',
+            desc: '서버 없이 바로 쓰는 가벼운 독립 웹 도구 모음: 매일 세 가지, 은련, 정영, 밀전, 체형 기록.',
             heading: '인생 리부트 도구 모음',
             subtitle: '서버 없이 바로 쓰는 가벼운 도구 모음——매일의 실행 기록부터 일상의 작은 편의까지 깔끔하게 다듬어 갑니다.',
             t1En: 'Reboot',
@@ -593,6 +629,10 @@
             t4Local: '밀전',
             t4Desc: 'Web Crypto CSPRNG로 대소문자 혼용·하이픈(-) 없는 고엔트로피 보안 UUID를 오프라인 생성하고 일괄 내보냅니다.',
             t4Tags: ['Web Crypto', '하이픈 없음', 'v4 / v7'],
+            t5En: 'Pulse',
+            t5Local: '체형 기록',
+            t5Desc: '과학적 체지방 감량·체형 기록 도구: 사진·음성 식단/운동 기록, LBM 체지방 추세, BYOK AI 코치, Nostr 종단간 암호화 동기화.',
+            t5Tags: ['사진 / 음성 기록', 'BYOK AI 코치', '종단간 암호화'],
             placeholder: '더 많은 가벼운 도구들을 계속 만들고 있습니다…'
           }
         };
