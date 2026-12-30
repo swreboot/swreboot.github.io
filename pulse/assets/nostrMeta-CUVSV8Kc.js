@@ -1,1 +1,0 @@
-import{s as e}from"./bridge-BXgH0WhP.js";import{t}from"./storage-BtfR8oUx.js";function n(e){return e?e.length<16?e:`${e.slice(0,10)}…${e.slice(-6)}`:``}function r(n){if(n.mode===`linked_target`&&n.inheritTargetRelays){let t=e();if(t.length>0)return t}return n.relays.length>0?n.relays:[...t]}export{n,r as t};
