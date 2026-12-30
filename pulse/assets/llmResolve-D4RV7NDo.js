@@ -1,0 +1,1 @@
+function e(e,t){if(!e.profiles.length)return null;let n=t===`vision`?e.routing.visionProfileId:t===`review`?e.routing.reviewProfileId:e.routing.chatProfileId;if(n){let t=e.profiles.find(e=>e.id===n);if(t)return t}if(t===`vision`){let t=e.profiles.find(e=>e.supportsVision);if(t)return t}return e.profiles[0]||null}export{e as t};
